@@ -1,0 +1,5 @@
+apiVersion: v2
+name: order-status-api
+description: Reusable Helm chart for order-status-api with configurable probes, resources, labels, and environment settings
+type: application
+version: 0.1.0

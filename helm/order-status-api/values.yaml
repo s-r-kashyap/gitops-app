@@ -1,0 +1,53 @@
+nameOverride: ""
+fullnameOverride: ""
+namespaceOverride: ""
+
+replicaCount: 2
+
+image:
+  repository: order-status-api
+  tag: "1.0.0"
+  pullPolicy: IfNotPresent
+
+labels:
+  team: fulfillment
+  domain: orders
+
+podLabels: {}
+
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 8080
+
+containerPort: 8080
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 250m
+    memory: 256Mi
+
+readinessProbe:
+  enabled: true
+  path: /health
+  initialDelaySeconds: 3
+  periodSeconds: 5
+  timeoutSeconds: 2
+  failureThreshold: 2
+  successThreshold: 1
+
+livenessProbe:
+  enabled: true
+  path: /health
+  initialDelaySeconds: 10
+  periodSeconds: 10
+  timeoutSeconds: 2
+  failureThreshold: 3
+
+envConfig:
+  DB_CONFIG_URI: "mysql://orders-db:3306/orders"
+
+extraEnv: []

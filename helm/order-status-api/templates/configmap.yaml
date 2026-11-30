@@ -1,0 +1,13 @@
+{{- if .Values.envConfig }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "order-status-api.fullname" . }}-config
+  namespace: {{ include "order-status-api.namespace" . }}
+  labels:
+    {{- include "order-status-api.labels" . | nindent 4 }}
+data:
+  {{- range $key, $val := .Values.envConfig }}
+  {{ $key }}: {{ $val | quote }}
+  {{- end }}
+{{- end }}
