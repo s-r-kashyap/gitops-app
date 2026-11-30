@@ -1,26 +1,10 @@
-nameOverride: ""
-fullnameOverride: ""
-namespaceOverride: ""
-
 replicaCount: 2
 
-image:
-  repository: order-status-api
-  tag: "1.0.0"
-  pullPolicy: IfNotPresent
-
-labels:
-  team: fulfillment
-  domain: orders
-
-podLabels: {}
-
-service:
-  type: ClusterIP
-  port: 80
-  targetPort: 8080
-
-containerPort: 8080
+strategy:
+  type: RollingUpdate
+  rollingUpdate:
+    maxUnavailable: 0
+    maxSurge: 1
 
 resources:
   requests:
@@ -46,8 +30,3 @@ livenessProbe:
   periodSeconds: 10
   timeoutSeconds: 2
   failureThreshold: 3
-
-envConfig:
-  DB_CONFIG_URI: "mysql://orders-db:3306/orders"
-
-extraEnv: []
