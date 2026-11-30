@@ -1,0 +1,28 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: order-status-api
+  namespace: argocd
+  # Optional: ensures child resources are cleaned up when deleting the Application
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/s-r-kashyap/gitops-app.git
+    targetRevision: main
+    path: helm/order-status-api
+    helm:
+      valueFiles:
+        - values-dev.yaml
+  destination:
+    # Use https://kubernetes.default.svc when ArgoCD runs inside the target EKS cluster,
+    # or replace with the target EKS cluster API server URL / registered cluster name.
+    server: https://kubernetes.default.svc
+    namespace: orders-dev
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
